@@ -29,10 +29,10 @@ import pytest
 import requests
 
 from stackhpc_cloud_tests.ceph import utils
-from stackhpc_cloud_tests.utils import str_to_bool
+from stackhpc_cloud_tests.utils import should_skip, str_to_bool
 
 exporter_enabled = str_to_bool(os.environ.get("CEPH_MGR_EXPORTER_ENABLED", "false"))
-skip = utils.should_skip("ceph-exporter") or not exporter_enabled
+skip = should_skip("ceph-exporter") or not exporter_enabled
 
 # The module's own default, used when the port has not been overridden.
 DEFAULT_EXPORTER_PORT = 9283

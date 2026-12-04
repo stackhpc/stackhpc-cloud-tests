@@ -22,8 +22,9 @@ no Ceph command can run from the host at all.
 import pytest
 
 from stackhpc_cloud_tests.ceph import utils
+from stackhpc_cloud_tests.utils import should_skip
 
-skip = utils.should_skip("cephadm")
+skip = should_skip("cephadm")
 
 # Distributed by cephadm to hosts labelled "_admin".
 CEPH_CONF = "/etc/ceph/ceph.conf"

@@ -20,8 +20,9 @@ Each check covers a different failure
 import pytest
 
 from stackhpc_cloud_tests.ceph import utils
+from stackhpc_cloud_tests.utils import count_from_env, list_from_env, should_skip
 
-skip = utils.should_skip("ceph-health")
+skip = should_skip("ceph-health")
 
 
 @pytest.mark.skipif(skip, reason="Ceph health tests skipped.")
@@ -35,7 +36,7 @@ def test_health_ok(host):
 
     # Some deployments expect a warning.
     # Those codes can be allowed individually.
-    allowed_checks = utils.list_from_env("CEPH_HEALTH_ALLOWED_CHECKS")
+    allowed_checks = list_from_env("CEPH_HEALTH_ALLOWED_CHECKS")
 
     unexpected_checks = []
     for check_code in health["checks"]:
@@ -61,7 +62,7 @@ def test_mon_quorum(host):
 
     # A monitor that was never deployed is invisible to the check above,
     # because the remaining monitors still form a healthy quorum.
-    expected_monitors = utils.count_from_env("CEPH_MON_COUNT")
+    expected_monitors = count_from_env("CEPH_MON_COUNT")
     if expected_monitors is not None:
         message = (
             f"Expected {expected_monitors} monitors, the cluster knows "
@@ -79,7 +80,7 @@ def test_mgr_available(host):
     assert mgrmap["available"], "No Ceph manager is active"
 
     # One manager is active and the rest are standbys.
-    expected_managers = utils.count_from_env("CEPH_MGR_COUNT")
+    expected_managers = count_from_env("CEPH_MGR_COUNT")
     if expected_managers is not None:
         managers_running = 1 + mgrmap["num_standbys"]
         message = f"Expected {expected_managers} managers, found {managers_running}"
@@ -101,7 +102,7 @@ def test_osds_up_and_in(host):
     message = f"Only {osdmap['num_in_osds']} of {total_osds} OSDs are in"
     assert osdmap["num_in_osds"] == total_osds, message
 
-    expected_osds = utils.count_from_env("CEPH_OSD_COUNT")
+    expected_osds = count_from_env("CEPH_OSD_COUNT")
     if expected_osds is not None:
         message = f"Expected {expected_osds} OSDs, the cluster has {total_osds}"
         assert total_osds == expected_osds, message

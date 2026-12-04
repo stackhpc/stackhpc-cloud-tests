@@ -22,10 +22,10 @@ import os
 import pytest
 
 from stackhpc_cloud_tests.ceph import utils
-from stackhpc_cloud_tests.utils import str_to_bool
+from stackhpc_cloud_tests.utils import count_from_env, should_skip, str_to_bool
 
 rgw_enabled = str_to_bool(os.environ.get("CEPH_RGW_ENABLED", "false"))
-skip = utils.should_skip("ceph-rgw") or not rgw_enabled
+skip = should_skip("ceph-rgw") or not rgw_enabled
 
 
 def _rgw_services(host):
@@ -94,7 +94,7 @@ def test_rgw_hosts_labelled(host):
 
     assert labelled_hosts != [], "No host carries the rgw label"
 
-    expected_rgws = utils.count_from_env("CEPH_RGW_COUNT")
+    expected_rgws = count_from_env("CEPH_RGW_COUNT")
     if expected_rgws is not None:
         message = (
             f"Expected {expected_rgws} hosts labelled rgw, "

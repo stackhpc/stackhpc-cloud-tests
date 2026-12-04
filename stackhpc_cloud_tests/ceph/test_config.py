@@ -25,8 +25,9 @@ Note that Ceph and the cephadm collection both abbreviate capabilities to
 import pytest
 
 from stackhpc_cloud_tests.ceph import utils
+from stackhpc_cloud_tests.utils import json_from_env, should_skip
 
-skip = utils.should_skip("ceph-config")
+skip = should_skip("ceph-config")
 
 
 def _applications_by_pool(host):
@@ -49,7 +50,7 @@ def _capabilities_by_entity(host):
 @pytest.mark.skipif(skip, reason="Ceph config tests skipped.")
 def test_expected_pools_present(subtests, host):
     """Check each pool the deployment asks for exists with its application."""
-    expected_pools = utils.json_from_env("CEPH_EXPECTED_POOLS")
+    expected_pools = json_from_env("CEPH_EXPECTED_POOLS")
     if not expected_pools:
         pytest.skip("CEPH_EXPECTED_POOLS is empty or not set")
 
@@ -78,7 +79,7 @@ def test_expected_pools_present(subtests, host):
 @pytest.mark.skipif(skip, reason="Ceph config tests skipped.")
 def test_absent_pools_removed(subtests, host):
     """Check that pools the deployment asks to remove are not present."""
-    expected_pools = utils.json_from_env("CEPH_EXPECTED_POOLS")
+    expected_pools = json_from_env("CEPH_EXPECTED_POOLS")
     # An empty list would make the loop below pass without checking anything.
     if not expected_pools:
         pytest.skip("CEPH_EXPECTED_POOLS is empty or not set")
@@ -99,7 +100,7 @@ def test_expected_keys_present(subtests, host):
     """Check each cephx key the deployment asks for exists, with its
     capabilities.
     """
-    expected_keys = utils.json_from_env("CEPH_EXPECTED_KEYS")
+    expected_keys = json_from_env("CEPH_EXPECTED_KEYS")
     if not expected_keys:
         pytest.skip("CEPH_EXPECTED_KEYS is empty or not set")
 
@@ -128,7 +129,7 @@ def test_expected_keys_present(subtests, host):
 @pytest.mark.skipif(skip, reason="Ceph config tests skipped.")
 def test_absent_keys_removed(subtests, host):
     """Check that cephx keys the deployment asks to remove are not present."""
-    expected_keys = utils.json_from_env("CEPH_EXPECTED_KEYS")
+    expected_keys = json_from_env("CEPH_EXPECTED_KEYS")
     if not expected_keys:
         pytest.skip("CEPH_EXPECTED_KEYS is empty or not set")
 
